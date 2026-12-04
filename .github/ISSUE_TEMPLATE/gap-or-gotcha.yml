@@ -1,0 +1,43 @@
+name: Gap or gotcha found in real use
+description: The guide or the skill said one thing and a real model did another.
+labels: ["gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports from real use are the most useful ones, and the easiest to leak. **This is a public repo:**
+        describe the problem on Contoso (or another public sample), never on the model where you found it.
+  - type: textarea
+    id: said
+    attributes:
+      label: What the guide or the skill said
+      description: Link the page or the skill step.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What actually happened
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Synthetic repro
+      description: The smallest Contoso (or other public sample) model, question or file that shows it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Where and when observed
+      description: Power BI Desktop / service release, Fabric feature state (preview/GA), date.
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Public-repo check
+      options:
+        - label: I removed model and report names, workspace/tenant/item ids, endpoints and client data.
+          required: true

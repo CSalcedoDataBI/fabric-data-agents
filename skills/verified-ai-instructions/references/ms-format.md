@@ -43,6 +43,9 @@ Be precise, use the model's defined measures, and never invent numbers, measures
 ## Dates
 - Primary date is <DimDate[Date]>, related to <Fact[Date]>. <OtherDate> is <purpose> only.
 - Reporting period is <min>–<max>.
+- When a question names no period ("this period", "is it growing?"), use <default, e.g. the last
+  closed month> and state the period you used.
+- Quarters are <calendar quarters (Jan–Mar…); never call them fiscal | fiscal; the fiscal year starts in <month>>.
 
 ## Measures and how to aggregate
 - <Metric term> = the measure [<Measure>]. Never re-aggregate a raw column when a measure exists.
@@ -64,5 +67,10 @@ Be precise, use the model's defined measures, and never invent numbers, measures
 - Unstructured guidance — the LLM interprets it; no guarantee it's followed exactly. For hard rules,
   fix the model instead.
 - Model-level only (not per-report, not per-persona). End users can't see or disable them.
-- 10,000-character cap. You currently can't upload/import into the Desktop dialog (paste manually) —
-  which is why this skill writes the on-disk `CustomInstructions` directly.
+- 10,000-character cap, shared by every domain of the model.
+- **Declare a default period and the quarter convention**, even when they look obvious. Measured on a
+  sample model: with no default, "is it growing since the start of the period?" got "flat" with no
+  number; with no convention, calendar quarters were labelled "fiscal quarters". Both survived a
+  round of otherwise good instructions.
+- Applied by the user in the dialog (paste) — see [where-it-lives.md](where-it-lives.md) for the
+  supported route and the opt-in direct write.

@@ -1,0 +1,43 @@
+{
+  "tool": {"name": "synthetic fixture", "version": "0"},
+  "source": {"report": "Contoso Margin", "binding": "byPath", "model": {"name": "ContosoRetail", "source": "byPath", "tables": 8}},
+  "report_filters": [
+    {"scope": "report", "name": "rf_year", "type": "Categorical", "field": "DimDate[Year]", "table": "DimDate",
+     "column": "Year", "kind": "Column", "hidden": false, "locked": false, "active": true,
+     "atoms": [{"field": "DimDate[Year]", "table": "DimDate", "name": "Year", "kind": "Column", "op": "in",
+                "values": [2024], "text": "DimDate[Year] in (2024)"}],
+     "predicate": "DimDate[Year] in (2024)"}
+  ],
+  "report_measures": [],
+  "field_parameters": [
+    {"table": "Metric Selector", "members": [
+      {"label": "Gross Margin", "table": "_Measures", "name": "Gross Margin", "kind": "Measure", "order": 0},
+      {"label": "Margin %", "table": "_Measures", "name": "Margin %", "kind": "Measure", "order": 1}],
+     "selected_by_page": {}}
+  ],
+  "bookmarks": [],
+  "pages": [
+    {"id": "margin", "name": "Margin", "order": 0, "hidden": false, "filters": [], "visuals": [
+      {"id": "bar_cat", "type": "clusteredBarChart", "type_name": "Clustered bar chart", "title": "Margin by category",
+       "is_slicer": false, "is_group": false, "hidden": false, "visibility": "Visible", "filters": [],
+       "fields": [
+         {"role": "Category", "kind": "Column", "table": "DimProduct", "name": "CategoryName", "usage": "projection", "is_measure": false, "in_model": "yes"},
+         {"role": "Y", "kind": "Column", "table": "Metric Selector", "name": "Metric Selector", "usage": "projection", "is_measure": false, "in_model": "yes",
+          "field_parameter": "Metric Selector", "members": [
+            {"label": "Gross Margin", "table": "_Measures", "name": "Gross Margin", "kind": "Measure", "order": 0},
+            {"label": "Margin %", "table": "_Measures", "name": "Margin %", "kind": "Measure", "order": 1}]}
+       ]},
+      {"id": "slc_channel", "type": "slicer", "type_name": "Slicer", "title": "Channel",
+       "is_slicer": true, "is_group": false, "hidden": false, "visibility": "Visible", "filters": [],
+       "fields": [{"role": "Values", "kind": "Column", "table": "FactSales", "name": "Channel", "usage": "projection", "is_measure": false, "in_model": "yes"}],
+       "selection": {"atoms": [], "values": ["Online"], "inverted": false, "text": "Online"},
+       "composed_predicate": null},
+      {"id": "card_aov", "type": "card", "type_name": "Card", "title": "Average order value",
+       "is_slicer": false, "is_group": false, "hidden": false, "visibility": "Visible", "filters": [],
+       "fields": [
+         {"role": "Values", "kind": "Measure", "table": "_Measures", "name": "Average Order Value", "usage": "projection", "is_measure": true, "in_model": "yes"},
+         {"role": "Values", "kind": "Measure", "table": "_Measures", "name": "Returns Rate", "usage": "projection", "is_measure": true, "in_model": "MISSING"}
+       ]}
+    ]}
+  ]
+}

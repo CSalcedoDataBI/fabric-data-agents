@@ -1,9 +1,11 @@
 # Prep for AI — versioned source of truth
 
 Power BI's **Prep for AI** (AI instructions, AI data schema, verified answers) is stored *inside*
-the model — and the AI-instructions box is a **preview feature saved as a model-level annotation**,
-which does not round-trip cleanly into the PBIP/TMDL yet. So the model's AI-prep content is hard to
-diff and review in git.
+the model, in a large Desktop-generated JSON (the instructions sit in
+`definition/cultures/es-ES.tmdl` as one `CustomInstructions` string), and Microsoft's supported way to
+change it is the *Prep data for AI* dialog. So the model's AI-prep content is hard to diff and review
+in git. Where each piece lives and who may write it:
+[`where-it-lives.md`](../../../../skills/verified-ai-instructions/references/where-it-lives.md).
 
 This folder is the fix: the AI-prep content, kept as **plain, version-controlled files** next to the
 model. It is the human-readable **source of truth**; the in-model form is applied *from* here.
@@ -18,5 +20,5 @@ model. It is the human-readable **source of truth**; the in-model form is applie
 > (queried over the committed Parquet). See the verification table in `ai-instructions.md`.
 
 **Workflow:** edit these files → apply them in Desktop → Save the PBIP → (optionally) rebuild the
-`.pbix`. When we can round-trip the annotation reliably, this folder becomes the input we write
-directly into the model.
+`.pbix`. Writing the instructions straight into the culture file is possible with
+`scripts/apply-instructions.py`, but it is an opt-in, unsupported route — see the page above.

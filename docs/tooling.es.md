@@ -52,11 +52,21 @@ que documenta cómo se verificó **cada** línea.
 
 ### `verified-ai-instructions` *(nuestra — incluida en este repo)*
 
-Redacta instrucciones *Prep for AI* en formato Microsoft y **verificadas contra los datos** para un
-modelo semántico de Power BI / Fabric, y las escribe directamente en el TMDL en disco. Cada
-afirmación se prueba contra la estructura del modelo y sus datos reales *antes* de escribirse.
+Redacta contenido *Prep for AI* en formato Microsoft y **verificado contra los datos** para un
+modelo semántico de Power BI / Fabric — instrucciones de IA, la lista de campos del esquema de datos
+de IA y candidatas a respuestas verificadas — para el modelo entero o para **un dominio de un modelo
+compartido**, a partir del TMDL y de la extracción de metadatos de los informes del dominio. Cada
+afirmación se prueba contra la estructura del modelo y sus datos reales *antes* de entregarse. Por
+defecto deja borradores que el usuario aplica en *Preparar datos para IA* (la vía que Microsoft
+soporta); escribir en los archivos del modelo es opcional y declarado no soportado — ver
+[dónde vive cada pieza](../skills/verified-ai-instructions/references/where-it-lives.md).
 
 Qué incluye:
+
+- `domain-inventory.py`, que lee las extracciones de los informes del dominio (`extract.json` o el
+  libro con las hojas Measures / Dimensions / Slicers & filters) más el TMDL, y lista las medidas,
+  dimensiones, segmentadores y filtros que usa el dominio, sus dependencias y los campos que faltan
+  en el modelo, con un borrador del esquema de datos de IA;
 
 - el formato de autoría de Microsoft (contexto de negocio primero, secciones temáticas, nombrar
   `Tabla[Columna]` explícitamente, el límite de 10.000 caracteres);

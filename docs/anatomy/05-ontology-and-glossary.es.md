@@ -41,6 +41,13 @@ decir regiones de venta — consulta válida, respuesta equivocada. Un glosario 
 - **Define los términos cargados** — las métricas cuyo significado se disputa (rentabilidad, activo,
   churned, margen) — y nombra la medida exacta a la que cada uno se resuelve.
 - **Declara los desgloses por defecto** para que un "desglósalo" sin dimensión sea determinista.
+- **Declara un periodo por defecto** para las preguntas que no nombran ninguno ("este periodo",
+  "¿está creciendo?"), y pide al agente que diga qué periodo usó — p. ej. *"Si no se nombra un
+  periodo, usa el último mes cerrado y dilo."* Sin él, un agente medido respondió "estable" sin cifra.
+- **Declara la convención de trimestres aunque sea la obvia** — *"Los trimestres son naturales;
+  nunca los llames fiscales"*, o *"Los trimestres son fiscales; el año fiscal empieza en julio."*
+  Sin ella, los trimestres naturales salieron rotulados como "fiscales" incluso con buenas
+  instrucciones.
 - **Usa Verified Answers para las preguntas ambiguas recurrentes** — 5–7 formulaciones de disparo cada
   una — para que los casos comunes cortocircuiten a una estructura conocida-buena.
 - **Mantén una sola fuente de verdad.** Prefiere la metadata del modelo + Prep for AI; usa

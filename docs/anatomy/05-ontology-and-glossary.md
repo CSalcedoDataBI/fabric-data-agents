@@ -39,6 +39,12 @@ A glossary removes the guess:
 - **Define the loaded terms** — the metrics whose meaning is contested (profitability, active,
   churned, margin) — and name the exact measure each resolves to.
 - **State default breakdowns** so a dimension-less "break it down" is deterministic.
+- **Declare a default period** for questions that name none ("this period", "is it growing?"), and
+  ask the agent to say which period it used — e.g. *"When no period is named, use the last closed
+  month and state it."* Without one, a measured agent answered "flat" with no number.
+- **State the quarter convention even when it is the obvious one** — *"Quarters are calendar
+  quarters; never call them fiscal"*, or *"Quarters are fiscal; the fiscal year starts in July."*
+  Without it, calendar quarters were labelled "fiscal" even with otherwise good instructions.
 - **Use Verified Answers for the recurring ambiguous questions** — 5–7 trigger phrasings each — so the
   common cases short-circuit to a known-good structure.
 - **Keep one source of truth.** Prefer the model's metadata + Prep for AI; use agent-level definitions

@@ -5,7 +5,7 @@ this repository — not illustrations of it.
 
 | Skill | What it does |
 |---|---|
-| [`verified-ai-instructions`](verified-ai-instructions/) | Authors Microsoft-format, **data-verified** *Prep for AI* instructions for a Power BI / Fabric semantic model and writes them into the model's TMDL. Every claim is proven against the model's structure and its real data before it is written. |
+| [`verified-ai-instructions`](verified-ai-instructions/) | Authors Microsoft-format, **data-verified** *Prep for AI* content (AI instructions, AI data schema, verified-answer candidates) for a Power BI / Fabric semantic model, or for one domain of a shared model starting from its reports' metadata. Every claim is proven against the model's structure and its real data. Drafts for the user to apply by default; direct write into the TMDL is opt-in. |
 
 See [`docs/tooling.md`](../docs/tooling.md) for the full tooling page, including Microsoft's own
 `skills-for-fabric` plugin.
