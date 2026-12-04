@@ -58,8 +58,7 @@ run the inventory (details and the block template in
 [references/domain-scope.md](references/domain-scope.md)):
 
 ```bash
-python scripts/domain-inventory.py --domain <Name> <report>.extract.json ... \
-    --model <Name>.SemanticModel --out prep-for-ai/<domain>
+python scripts/domain-inventory.py --domain <Name> <report>.extract.json ... --model <Name>.SemanticModel --out prep-for-ai/<domain>
 ```
 
 It lists the measures, dimensions and slicers/filters the reports use (with saved selections), the

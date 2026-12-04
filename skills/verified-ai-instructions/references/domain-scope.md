@@ -20,8 +20,7 @@ filters with their saved selections. The script reads either form:
 Then:
 
 ```bash
-python scripts/domain-inventory.py --domain Sales sales-*.extract.json \
-    --model path/to/Model.SemanticModel --out prep-for-ai/sales
+python scripts/domain-inventory.py --domain Sales sales-*.extract.json --model path/to/Model.SemanticModel --out prep-for-ai/sales
 ```
 
 It writes `domain-inventory.md` (measures, dimensions, slicers/filters with how often and where they
