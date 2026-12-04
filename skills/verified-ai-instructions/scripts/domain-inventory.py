@@ -229,7 +229,16 @@ def main(argv=None):
 
     measures, columns, filters, params = [], [], [], set()
     for p in a.inputs:
-        m, c, f, fp = load_workbook(p) if p.lower().endswith(".xlsx") else load_extract_json(p)
+        if not os.path.isfile(p):
+            print(f"ERROR: input not found: {p}", file=sys.stderr)
+            return 2
+        try:
+            m, c, f, fp = load_workbook(p) if p.lower().endswith(".xlsx") else load_extract_json(p)
+        except (ValueError, KeyError, AttributeError, TypeError) as e:
+            print(f"ERROR: {p} is not a report-metadata extract ({e.__class__.__name__}: {e})", file=sys.stderr)
+            return 2
+        if not (m or c or f):
+            print(f"WARNING: {p} has no measures, columns or filters: is it the right file?", file=sys.stderr)
         measures += m; columns += c; filters += f; params |= fp
     # field parameter tables are report mechanics: their members are listed, the table itself is not
     columns = [r for r in columns if r.get("table") not in params]

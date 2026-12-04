@@ -69,3 +69,21 @@ def test_apply_instructions_refuses_over_limit(tmp_path):
     script = os.path.join(SCRIPTS, "apply-instructions.py")
     r = subprocess.run([sys.executable, script, str(culture), str(text)], capture_output=True, text=True)
     assert r.returncode == 1 and "limit" in r.stdout
+
+
+def test_domain_inventory_missing_input_is_a_clean_error(tmp_path, capsys):
+    di = _load("domain-inventory")
+    assert di.main(["--domain", "X", str(tmp_path / "nope.json"), "--out", str(tmp_path)]) == 2
+    assert "input not found" in capsys.readouterr().err
+
+
+def test_domain_inventory_warns_on_empty_or_invalid_extract(tmp_path, capsys):
+    di = _load("domain-inventory")
+    empty = tmp_path / "empty.json"
+    empty.write_text("{}", encoding="utf-8")
+    assert di.main(["--domain", "X", str(empty), "--out", str(tmp_path)]) == 0
+    assert "WARNING" in capsys.readouterr().err
+    bad = tmp_path / "bad.json"
+    bad.write_text("not json", encoding="utf-8")
+    assert di.main(["--domain", "X", str(bad), "--out", str(tmp_path)]) == 2
+    assert "not a report-metadata extract" in capsys.readouterr().err

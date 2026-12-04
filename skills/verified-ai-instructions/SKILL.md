@@ -46,6 +46,18 @@ Load [references/where-it-lives.md](references/where-it-lives.md). In short:
 
 ## Workflow
 
+```mermaid
+flowchart LR
+    R["domain reports<br/>extract.json / workbook"] --> I[domain-inventory.py]
+    T[model TMDL] --> I
+    I --> D["draft: domain block<br/>schema share<br/>VA candidates"]
+    D --> V{verify every claim<br/>TMDL + data}
+    V -- corrected --> D
+    V -- proven --> M{mode}
+    M -- draft, default --> U["prep-for-ai/ files<br/>user applies in<br/>Prep data for AI"]
+    M -- direct write, opt-in --> W["apply-instructions.py<br/>culture TMDL<br/>unsupported, told"]
+```
+
 ### 1. Locate the model and what it already has
 Find `<Name>.SemanticModel/definition/`: the culture (`model.tmdl`), the data source (M parameters,
 partitions). Check `definition.pbism` for `"qnaEnabled": true`. Look for existing Prep for AI —
