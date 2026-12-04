@@ -59,4 +59,4 @@ What is not touched without a plan step that names it:
 
 ## Aprobación
 
-Aprobada:
+Aprobada: 2026-12-04 (AI-Factory, by delegation)
