@@ -1,6 +1,7 @@
 # Cross-session handoff context — machine-local, never published
 HANDOFF.md
-.agentic-board/
+.agentic-board/*
+!.agentic-board/config.json
 
 # OS / editor cruft
 .DS_Store
