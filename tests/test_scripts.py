@@ -87,3 +87,21 @@ def test_domain_inventory_warns_on_empty_or_invalid_extract(tmp_path, capsys):
     bad.write_text("not json", encoding="utf-8")
     assert di.main(["--domain", "X", str(bad), "--out", str(tmp_path)]) == 2
     assert "not a report-metadata extract" in capsys.readouterr().err
+
+
+def test_domain_inventory_marks_missing_and_counts_a_slicer_once(tmp_path):
+    di = _load("domain-inventory")
+    assert di.main(["--domain", "Margin", FIXTURE, "--model", MODEL, "--out", str(tmp_path)]) == 0
+    md = (tmp_path / "domain-inventory.md").read_text(encoding="utf-8")
+    assert "| _Measures[Returns Rate] | MISSING |" in md
+    assert "| FactSales[Channel] | yes | 1 |" in md
+
+
+def test_domain_inventory_corrupt_workbook_is_a_clean_error(tmp_path, capsys):
+    import pytest
+    pytest.importorskip("openpyxl")
+    di = _load("domain-inventory")
+    bad = tmp_path / "bad.xlsx"
+    bad.write_bytes(b"not a zip")
+    assert di.main(["--domain", "X", str(bad), "--out", str(tmp_path)]) == 2
+    assert "not a report-metadata extract" in capsys.readouterr().err

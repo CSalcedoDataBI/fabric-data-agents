@@ -19,6 +19,8 @@ filters with their saved selections. The script reads either form:
 
 Then:
 
+Run from the skill's folder (in this repo: `skills/verified-ai-instructions/`):
+
 ```bash
 python scripts/domain-inventory.py --domain Sales sales-*.extract.json --model path/to/Model.SemanticModel --out prep-for-ai/sales
 ```

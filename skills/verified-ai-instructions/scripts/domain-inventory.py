@@ -234,7 +234,7 @@ def main(argv=None):
             return 2
         try:
             m, c, f, fp = load_workbook(p) if p.lower().endswith(".xlsx") else load_extract_json(p)
-        except (ValueError, KeyError, AttributeError, TypeError) as e:
+        except Exception as e:  # a corrupt workbook raises zipfile/openpyxl errors
             print(f"ERROR: {p} is not a report-metadata extract ({e.__class__.__name__}: {e})", file=sys.stderr)
             return 2
         if not (m or c or f):
@@ -242,8 +242,9 @@ def main(argv=None):
         measures += m; columns += c; filters += f; params |= fp
     # field parameter tables are report mechanics: their members are listed, the table itself is not
     columns = [r for r in columns if r.get("table") not in params]
+    # a slicer's own field is already counted as a visual field; only real filters add uses
     filters_fields = [r for r in filters if r.get("kind") != "Measure" and r.get("name")
-                      and r.get("table") not in params]
+                      and r.get("table") not in params and r.get("scope") != "slicer"]
     model = load_model(a.model) if a.model else None
 
     used_m = summarize(measures)
@@ -264,12 +265,15 @@ def main(argv=None):
           f"From {len(a.inputs)} report extract(s). Draft input for the domain's AI instructions and",
           "AI data schema: every line still has to be verified against the model and its data.", "",
           "## Measures the domain's reports use", ""]
-    md += _md_table(["Measure", "Uses", "Roles", "Where"],
-                    [(f"{t}[{n}]", v["uses"], ", ".join(sorted(v["roles"])),
+    def in_model(t, n, v):
+        return "MISSING" if f"{t}[{n}]" in missing else "yes"
+
+    md += _md_table(["Measure", "In model", "Uses", "Roles", "Where"],
+                    [(f"{t}[{n}]", in_model(t, n, v), v["uses"], ", ".join(sorted(v["roles"])),
                       "; ".join(sorted(v["pages"]))) for (t, n), v in used_m])
     md += ["", "## Dimensions (columns in visuals, slicers and filters)", ""]
-    md += _md_table(["Column", "Uses", "Roles", "Where"],
-                    [(f"{t}[{n}]", v["uses"], ", ".join(sorted(v["roles"])),
+    md += _md_table(["Column", "In model", "Uses", "Roles", "Where"],
+                    [(f"{t}[{n}]", in_model(t, n, v), v["uses"], ", ".join(sorted(v["roles"])),
                       "; ".join(sorted(v["pages"]))) for (t, n), v in used_c])
     md += ["", "## Slicers and filters (saved selections and predicates)", ""]
     md += _md_table(["Scope", "Field", "Where", "Predicate / selection"],

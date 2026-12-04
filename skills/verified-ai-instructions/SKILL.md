@@ -69,6 +69,8 @@ For a domain of a shared model, take the report-metadata extract of every report
 run the inventory (details and the block template in
 [references/domain-scope.md](references/domain-scope.md)):
 
+Run from the skill's folder (in this repo: `skills/verified-ai-instructions/`):
+
 ```bash
 python scripts/domain-inventory.py --domain <Name> <report>.extract.json ... --model <Name>.SemanticModel --out prep-for-ai/<domain>
 ```
