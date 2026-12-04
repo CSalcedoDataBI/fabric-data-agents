@@ -52,11 +52,20 @@ which records how **every** line was verified.
 
 ### `verified-ai-instructions` *(ours — shipped in this repo)*
 
-Authors Microsoft-format, **data-verified** *Prep for AI* instructions for a Power BI / Fabric
-semantic model and writes them straight into the model's on-disk TMDL. Every claim is proven against
-the model's structure and its real data *before* it is written.
+Authors Microsoft-format, **data-verified** *Prep for AI* content for a Power BI / Fabric semantic
+model — AI instructions, the AI data schema field list and verified-answer candidates — for the whole
+model or for **one domain of a shared model**, starting from the TMDL and the report-metadata extract
+of the domain's reports. Every claim is proven against the model's structure and its real data
+*before* it is delivered. By default it drafts files the user applies in *Prep data for AI*
+(Microsoft's supported route); writing into the model's files is opt-in and declared unsupported —
+see [where each piece lives](../skills/verified-ai-instructions/references/where-it-lives.md).
 
 What it contains:
+
+- `domain-inventory.py`, which reads the domain's report extracts (`extract.json` or the
+  Measures / Dimensions / Slicers & filters workbook) plus the TMDL, and lists the measures,
+  dimensions, slicers and filters the domain uses, their dependencies and the fields the model lacks,
+  with a draft AI data schema;
 
 - the Microsoft authoring format (business-context lead, themed sections, explicit `Table[Column]`
   naming, the 10,000-character limit);

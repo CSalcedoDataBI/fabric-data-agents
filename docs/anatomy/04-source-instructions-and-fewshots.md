@@ -50,6 +50,14 @@ efficient DAX both runs faster and gives the DAX generator less noise to misread
   agent's vocabulary.
 - **Include dependent objects** in the AI Data Schema — a measure that references other measures needs
   those (and their columns) selected too.
+- **Know who applies what** (checked 2026-12, Prep for AI still in preview). Descriptions and names
+  are TMDL you can write in code. AI instructions and the AI data schema are, in Microsoft's policy,
+  configured by the user in *Prep data for AI*: draft them, then apply them there. Verified answers
+  are UI-only — no Git, REST or deployment. Details and sources:
+  [where each piece lives](../../skills/verified-ai-instructions/references/where-it-lives.md).
+- **Prep for AI is model-wide.** One instruction text (10,000 characters) and one schema serve every
+  domain of a shared model; a term cannot mean two things in it. Give each domain a section of the
+  text, or give each domain its own Data Agent that selects only its tables.
 
 ## Anti-pattern
 

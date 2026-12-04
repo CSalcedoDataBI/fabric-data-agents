@@ -54,6 +54,16 @@ más rápido y le da al generador de DAX menos ruido que malinterpretar.
   vocabulario del agente.
 - **Incluye objetos dependientes** en el AI Data Schema — una medida que referencia otras medidas
   necesita esas (y sus columnas) también seleccionadas.
+- **Sabe quién aplica qué** (revisado 2026-12; Prep for AI sigue en versión preliminar). Las
+  descripciones y los nombres son TMDL que puedes escribir en código. Las AI Instructions y el AI
+  Data Schema, según la política de Microsoft, los configura el usuario en *Preparar datos para IA*:
+  redáctalos y aplícalos ahí. Las Verified Answers solo se crean en la interfaz — sin Git, REST ni
+  canalizaciones. Detalle y fuentes:
+  [dónde vive cada pieza](../../skills/verified-ai-instructions/references/where-it-lives.md).
+- **Prep for AI es de todo el modelo.** Un solo texto de instrucciones (10.000 caracteres) y un solo
+  esquema sirven a todos los dominios de un modelo compartido; un término no puede significar dos
+  cosas en él. Da a cada dominio una sección del texto, o a cada dominio su propio Data Agent que
+  seleccione solo sus tablas.
 
 ## Anti-patrón
 

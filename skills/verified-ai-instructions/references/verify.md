@@ -47,3 +47,14 @@ Claims that MUST be data-verified (these are where drafts go wrong):
 A short table: each claim → how verified → confirmed / corrected. Keep it (mirror it into
 `prep-for-ai/ai-instructions.md`). The corrections are the highest-value, most credible part —
 they prove the instructions are real, not generated.
+
+## Testing against a Data Agent costs capacity
+
+A before/after eval — same agent, same questions, a DAX ground truth per question, only the AI
+instructions changed — is the honest test. Measured on one sample model it moved accuracy from 4/8 to
+7/8 with model-level instructions alone. It is not free: roughly **2,300 CU(s) per question** (the
+*AI Query* operations, peaks near 4,600), so about 18,000 CU(s) for an 8-question round.
+
+- Never run it on a production capacity; tell the capacity owner first.
+- Repeat each round at least 3 times before trusting a difference (the agent is non-deterministic).
+- Delete the test agent afterwards.

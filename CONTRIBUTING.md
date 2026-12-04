@@ -16,6 +16,12 @@ Thanks for your interest. This repo is a **reference**, so contributions are hel
 5. **The example is authored clean.** Extend the [Contoso](examples/contoso-retail/) model;
    don't paste from a real agent and rename.
 
+## Reporting what you found in real use
+
+Use the issue forms: **Gap or gotcha found in real use** or **Skill or script bug**. Both require a
+**synthetic repro** (Contoso or another public sample) and a check that no model name, id or client
+data is in the issue — a public issue keeps its history forever.
+
 ## Workflow
 
 Fork → branch → run the guard locally → open a PR describing what part of the anatomy you touched
