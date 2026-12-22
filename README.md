@@ -54,6 +54,8 @@ BI/analytics engineers building Data Agents on Microsoft Fabric, and anyone (hum
 
 The patterns here come from Data Agents that shipped for real clients. **No client data, names, IDs, or endpoints appear anywhere in this repo.** How that is guaranteed — the replacement map and the automated guard — is documented in **[SANITIZATION.md](SANITIZATION.md)** and enforced by [`scripts/sanitize-check.sh`](scripts/sanitize-check.sh) in CI.
 
+**Did this help you?** Tell me what worked and what did not: [open an issue](https://github.com/CSalcedoDataBI/fabric-data-agents/issues/new/choose). Spanish is welcome too.
+
 ## License
 
 [MIT](LICENSE) © 2026 Cristóbal Salcedo ([CSalcedoDataBI](https://github.com/CSalcedoDataBI)). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
