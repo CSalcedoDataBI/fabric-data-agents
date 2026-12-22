@@ -53,6 +53,8 @@ Ingenieros de BI/analítica que construyen Data Agents en Microsoft Fabric, y cu
 
 Los patrones aquí vienen de Data Agents que se desplegaron para clientes reales. **Ningún dato, nombre, ID o endpoint de cliente aparece en este repositorio.** Cómo se garantiza — el mapa de reemplazos y el guard automatizado — está documentado en **[SANITIZATION.md](SANITIZATION.md)** y se hace cumplir con [`scripts/sanitize-check.sh`](scripts/sanitize-check.sh) en CI.
 
+**¿Te sirvió?** Cuéntame qué funcionó y qué no: [abre un issue](https://github.com/CSalcedoDataBI/fabric-data-agents/issues/new/choose). Puedes escribir en español o en inglés.
+
 ## Licencia
 
 [MIT](LICENSE) © 2026 Cristóbal Salcedo ([CSalcedoDataBI](https://github.com/CSalcedoDataBI)). Contribuciones bienvenidas — ver [CONTRIBUTING.md](CONTRIBUTING.md).
